@@ -2,6 +2,14 @@
 
 **A piggy bank that turns invisible savings back into something you can hold.**
 
+> 🇰🇷 **꿀꿀뱅크**는 실제 은행 계좌와 책상 위 돼지저금통을 연결한 피지컬 컴퓨팅 작품이에요.
+> 저축 계좌에 입금하면 저금통이 표정, 소리, 잔액으로 바로 반응해요.
+
+<!-- 완성품 사진과 반응 GIF를 찍으면 images/ 폴더에 넣고 아래 두 줄의 주석을 풀어 주세요.
+<p align="center"><img src="images/pig.jpg" width="420" alt="Kkulkkul Bank piggy bank"></p>
+<p align="center"><img src="images/react.gif" width="420" alt="The pig reacting to a deposit"></p>
+-->
+
 When money lands in your savings account, the pig on your desk reacts with a new face, a sound and an updated balance. Kkulkkul Bank connects a real bank account to a physical piggy bank.
 
 - **Web app:** https://leeju1127.github.io/kkulkkul-bank/
@@ -35,6 +43,12 @@ Arduino Nano ESP32                  compares the balance with the goal
 4. The pig checks the server every 2 seconds over Wi-Fi.
 5. When the balance goes up, it calculates how close you are to the goal and plays a reaction.
 
+### Screenshots
+
+| Balance and live pig | Goal reached | Put in / Take out | Kkulkkul passbook |
+|---|---|---|---|
+| <img src="images/app_main.png" width="180"> | <img src="images/app_goal.png" width="180"> | <img src="images/app_put_in.png" width="180"> | <img src="images/app_passbook.png" width="180"> |
+
 ---
 
 ## Repository contents
@@ -48,6 +62,8 @@ Arduino Nano ESP32                  compares the balance with the goal
 ---
 
 ## Hardware
+
+<img src="images/structure.jpg" width="720" alt="Cross-section and front view of the piggy bank">
 
 | Part | Role |
 |---|---|
@@ -74,6 +90,10 @@ Arduino Nano ESP32                  compares the balance with the goal
 | | SPK1 / SPK2 | Speaker |
 
 The 470µF capacitor sits across the 5V rail near the DFPlayer.
+
+The DFPlayer uses the hardware UART on D0/D1 (`Serial0`). The serial monitor uses the Nano ESP32's USB serial (`Serial`), so the two don't get in each other's way.
+
+<img src="images/wiring.jpg" width="720" alt="Wiring diagram">
 
 ---
 
@@ -105,6 +125,10 @@ Copy these to an `mp3` folder on the microSD card:
 
 The face is drawn from small pixel sprites, and only the eyes are redrawn when the pig blinks.
 
+| Stage 1 · 0–30% | Stage 2 · 31–70% | Stage 3 · 71–99% | Goal · 100% |
+|---|---|---|---|
+| <img src="images/face_stage1_hungry.png" width="150"> | <img src="images/face_stage2_feeling_good.png" width="150"> | <img src="images/face_stage3_excited.png" width="150"> | <img src="images/face_stage4_goal_reached.png" width="150"> |
+
 | Stage | Progress | Idle face | When money comes in |
 |---|---|---|---|
 | 1 | 0–30% | Sleepy eyes, "Zzz" | Eyes pop open, "O" mouth |
@@ -118,11 +142,15 @@ A reaction lasts about 4 seconds (6 seconds at the goal), then the pig goes back
 
 Wi-Fi names and passwords are **not** written in the code.
 
+<img src="images/setup_wifi_page.png" width="220" align="right" alt="Wi-Fi setup page">
+
 - If the pig has no saved Wi-Fi, or can't connect, it opens its own network named `KKULKKUL-xxxx`.
 - Join it on a phone, and a setup page opens automatically (or go to `192.168.4.1`).
 - Pick a Wi-Fi network, enter the password and the pig's 12-character code, and save.
 - The pig connects right away without rebooting, checks the code with the server, and shows the result on the OLED (`CONNECTED / PIG OK`, `WIFI FAILED`, `CODE NOT FOUND`).
 - It remembers up to 5 networks. After it connects, the setup network stays on, so you can switch to another pig or add a new network at any time.
+
+<br clear="right">
 
 ### Serial monitor (115200 baud)
 
@@ -155,10 +183,15 @@ A single HTML file that runs on GitHub Pages and uses Firebase Authentication an
 - **Goal:** change the savings goal.
 - **Kkulkkul passbook:** the last 10 deposits and withdrawals.
 - **Link deposit alerts:** choose your bank, copy your pig code and add the **Kkulkkul Send** shortcut.
+- The pig in the web app changes mood at the same points as the real pig (31%, 71% and 100%).
+
+<img src="images/app_link_alerts.png" width="220" alt="Link deposit alerts screen">
 
 ## Pig registration (`maker.html`)
 
 For makers only. Each pig needs one code.
+
+<img src="images/maker_sticker.png" width="220" alt="Pig registration page (code hidden)">
 
 1. Open `maker.html` and tap **Create new code** (12 lowercase letters and numbers).
 2. Print the QR sticker and put it on the bottom of the pig. The QR opens the web app with that pig's code.
@@ -182,6 +215,13 @@ users/
     pig: <pig code>
 ```
 
+## Security notes
+
+This is a class prototype, and two parts are deliberately left open so the demo works without extra steps.
+
+- **Pig code = access key.** The Firebase rules check that the balance is a number and that log keys are timestamps, but anyone who knows a pig's code can read its balance and write a new one. The iPhone Shortcut writes without logging in, and the code is printed on the QR sticker. A real product would keep the QR code public and protect writing with a separate secret token or a signed-in request.
+- **Open setup network.** `KKULKKUL-xxxx` has no password and stays on after the pig connects, so someone nearby could join it and change the Wi-Fi or the code. Adding a password is one line: `WiFi.softAP(ap.c_str(), "your-password")` (at least 8 characters).
+
 ## Limitations
 
 - Deposit alerts are read on iPhone only, through Shortcuts.
@@ -190,5 +230,5 @@ users/
 
 ## References
 
-- Raghubir, P., & Srivastava, J. (2008). Monopoly money: The effect of payment coupling and form on spending behavior. *Journal of Experimental Psychology: Applied, 14*(3), 213–225.
-- Bank of Korea (2025). *2024 Survey on Payment Methods and Mobile Financial Service Usage.*
+- Raghubir, P., & Srivastava, J. (2008). Monopoly money: The effect of payment coupling and form on spending behavior. *Journal of Experimental Psychology: Applied, 14*(3), 213–225. https://doi.org/10.1037/1076-898X.14.3.213
+- Bank of Korea (2025). *2024 Survey on Payment Methods and Mobile Financial Service Usage* (한국은행, 「2024년 지급수단 및 모바일금융서비스 이용행태 조사결과」). [Summary (KDI)](https://eiec.kdi.re.kr/policy/materialView.do?num=264733&topic=L)
