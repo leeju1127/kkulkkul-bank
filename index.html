@@ -283,7 +283,7 @@ td .t { display: block; font-size: 10.5px; color: var(--muted); }
       <div class="progress">
         <div class="bar" role="progressbar" aria-label="목표 진행률" aria-valuemin="0" aria-valuemax="100" id="bar">
           <div class="fill" id="fill"></div>
-          <span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span>
+          <span class="tick" style="left:31%"></span><span class="tick" style="left:71%"></span>
         </div>
         <div class="prog-row"><span><b id="pct">0%</b> 찼어요</span><span id="remain">목표까지 0원</span></div>
       </div>
@@ -593,7 +593,8 @@ const SHORTCUT_URL = "https://www.icloud.com/shortcuts/12d05130a4f244d38aadc3702
   function stageOf(b, g) {
     if (g <= 0) return 0;
     const p = Math.floor(b * 100 / g);
-    return p >= 100 ? 4 : p >= 75 ? 3 : p >= 50 ? 2 : p >= 25 ? 1 : 0;
+    // 저금통(아두이노)과 같은 기준: 0~30% / 31~70% / 71~99% / 100%
+    return p >= 100 ? 4 : p >= 71 ? 3 : p >= 31 ? 2 : 0;
   }
   function drawPig(st, closed) {
     let e = '';

@@ -40,7 +40,7 @@ pre { margin: 0; background: #2B1820; color: #FBE8EE; border-radius: 12px; paddi
 <div class="wrap">
   <div>
     <h1>꿀꿀이 등록증 만들기</h1>
-    <p class="muted">저금통 한 대마다 코드 하나를 만들어요. 아래 스티커는 저금통 바닥에 붙이고, 코드 줄은 아두이노 코드에 붙여넣어요.</p>
+    <p class="muted">저금통 한 대마다 코드 하나를 만들어요. 아래 스티커는 저금통 바닥에 붙이고, 코드는 저금통의 와이파이 설정 화면에 넣어요.</p>
   </div>
 
   <div class="card">
@@ -60,9 +60,10 @@ pre { margin: 0; background: #2B1820; color: #FBE8EE; border-radius: 12px; paddi
   <p class="url" id="url"></p>
 
   <div class="card">
-    <p><b style="font-family:var(--f-display);font-weight:400;font-size:18px">아두이노 코드에 붙여넣을 줄</b></p>
-    <pre id="line">#define DEVICE_ID "------------"</pre>
-    <div class="row"><button class="ghost" id="btnCopy">이 줄 복사</button></div>
+    <p><b style="font-family:var(--f-display);font-weight:400;font-size:18px">저금통에 코드 넣기</b></p>
+    <p class="muted">저금통을 켜고 폰에서 <b>KKULKKUL-xxxx</b> 와이파이에 접속하면 설정 화면이 떠요. 와이파이를 고르고 <b>꿀꿀이 코드</b> 칸에 아래 코드를 붙여넣으면 돼요.</p>
+    <pre id="line">------------</pre>
+    <div class="row"><button class="ghost" id="btnCopy">코드 복사</button></div>
   </div>
 </div>
 
@@ -82,7 +83,7 @@ pre { margin: 0; background: #2B1820; color: #FBE8EE; border-radius: 12px; paddi
   function draw(id) {
     const ok = /^[a-z0-9]{12}$/.test(id);
     $('pretty').textContent = ok ? pretty(id) : '----';
-    $('line').textContent = `#define DEVICE_ID "${ok ? id : '------------'}"`;
+    $('line').textContent = ok ? id : '------------';
     const url = base + '?pig=' + id;
     $('url').textContent = ok ? 'QR 주소: ' + url : '';
     $('qr').textContent = '';
