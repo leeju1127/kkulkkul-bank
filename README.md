@@ -14,7 +14,7 @@ When money lands in your savings account, the pig on your desk reacts with a new
 
 - **Web app:** https://leeju1127.github.io/kkulkkul-bank/
 - **Course:** 2026-2 Physical Computing, Chung-Ang University
-- **Team Oksuyeomcha:** Yunseo Kang, Chaea Hong, Juye Lee, Chaeeun Lim
+- **Team Oksuyeomcha:** Yunseo Kang, Chaea Hong, Juye Lee, Chaeeun Im
 
 ---
 
